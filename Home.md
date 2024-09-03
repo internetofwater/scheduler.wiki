@@ -14,10 +14,6 @@ Scheduler IoW Notes
 pygen uses
    1. 
 
-```mermaid
-A -> B
-```
-
 ## Ideas for improvement
 
 - Condense code into one central Python build program
