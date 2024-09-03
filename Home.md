@@ -29,6 +29,7 @@ Scheduler IoW Notes
     - Ensure all the config files are contained inside the container
     - Check if there is a compose override `.yml` file and if so, pass it in
 6. This docker compose project will manage dagster, the s3, gleaner, and nabu
+    - dagster contains a postgres volume
 
 
 ## Ideas for improvement
