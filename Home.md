@@ -11,8 +11,6 @@ Scheduler IoW Notes
 - Each organization has 2 config files that are necessary to build the `gleanerconfig.yaml`
    1. nabuconfig.yaml specifies configuration and context for how to retrieve triplet data and how to store it in minio
 
-pygen uses
-   1. 
 
 ## Ideas for improvement
 
