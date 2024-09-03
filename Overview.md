@@ -20,7 +20,7 @@ Scheduler IoW Notes
     - Create the docker network 
     - Create the volume and read in the `gleanerconfig.yaml` `workspace.yaml` and `nabuconfig.yaml`
 
-> NOTE: After this point the configuration and docker compose has a significant number of env vars and configuration options that make all the steps a bit unclear
+> NOTE: After this point the configuration and docker compose has a significant number of env vars, configuration options, and merged configurations that make all the steps a bit unclear
 
 5. Run the docker compose project
     - Source the `.env` file to hold env variables
