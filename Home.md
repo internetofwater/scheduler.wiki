@@ -12,7 +12,7 @@ Scheduler IoW Notes
 
 1. Build the `gleanerconfig.yml`
     - This config builds upon a `gleanerconfigPREFIX.yaml` file that is the base template
-    - Each organization has a nabuconfig.yaml which specifies configuration and context for how to retrieve triplet data and how to store it in minio
+2. Source the `nabuconfig.yaml` which specifies configuration and context for how to retrieve triplet data and how to store it in minio
 2. Generate the `jobs/` `ops/` `sch/` and `repositories/` directories which container the Python files that describe when to run the job
 3. Generate the `workspace.yaml` file
    -  Some configurations of the `workspace.yaml` file include a `grpc_server` key. Other just describe the relative path for the Python file which contains references to all the jobs
@@ -28,9 +28,15 @@ Scheduler IoW Notes
     - Source the `.env` file to hold env variables and pass these into the compose project
     - Ensure all the config files are contained inside the container
     - Check if there is a compose override `.yml` file and if so, pass it in
-6. This docker compose project will manage dagster, the s3, gleaner, and nabu
-    - dagster contains a postgres volume
-
+6. This docker compose project will manage:
+    - traefik for a proxy to access container resources
+    - dagster for scheduling crawls:
+        - `postgres` appears to be just for storing internal data
+        - `dagit` appears to be the config for the actual crawl itself (i.e. uses the `GLEANERIO_*` env vars.
+        - `daemon` appears to source the base config for dagster
+        - `code-tasks` and `code-project` seem to be grpc endpoints for interacting with dagster (_NOTE: I am a bit unclear on their usage_) 
+    - the s3 provider (minio in this case), gleaner, and nabu for crawling / storing data
+7. Once crawling is scheduled and completed, I am assuming that the resulting triples will be output in the specified s3 bucket
 
 ## Ideas for improvement
 
