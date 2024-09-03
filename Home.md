@@ -30,7 +30,7 @@ Scheduler IoW Notes
     - Check if there is a compose override `.yml` file and if so, pass it in
 6. This docker compose project will manage:
     - traefik for a proxy to access container resources
-    - dagster for scheduling crawls:
+    - dagster for scheduling crawls. This in turn manages the following:
         - `postgres` appears to be just for storing internal data
         - `dagit` appears to be the config for the actual crawl itself (i.e. uses the `GLEANERIO_*` env vars.
         - `daemon` appears to source the base config for dagster
