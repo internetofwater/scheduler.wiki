@@ -22,7 +22,10 @@ Scheduler IoW Notes
 
 > NOTE: After this point the configuration and docker compose has a significant number of env vars and configuration options that make all the steps a bit unclear
 
-
+5. Run the docker compose project
+    - Source the `.env` file to hold env variables
+    - Make sure all the config files are contained inside the container
+    - Check if there is a compose override and if so, pass it in
 
 
 ## Ideas for improvement
